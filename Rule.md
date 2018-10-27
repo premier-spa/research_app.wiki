@@ -1,49 +1,5 @@
 # 開発ルール
 
-## 環境構築
-開発環境には Docker を用いている。  
-Docker の詳細な説明はここではしない。  
-Mac を使う人は [Docker for Mac](https://docs.docker.com/docker-for-mac/install/) をインストールする。
-
-その後、以下のコマンドを順次実行することで開発環境ができあがるはず。
-
-```
-# Github からリポジトリをクローン
-$ git clone {リポジトリのURL}
-
-# Docker コンテナをビルド
-$ docker-compose build
-
-# 開発用 DB の作成
-$ docker-compose run web rails db:create
-
-# マイグレート
-# docker-compose run web rails db:migrate
-
-# コンテナの作成（Rails サーバを立ち上げる）
-$ docker-compose up -d
-```
-
-## Docker トラブルシューティング
-以下のコマンドが開発に役に立つかも。
-
-```
-# コンテナ一覧を表示する
-$ docker-compose ps
-
-# コンテナを停止する
-$ docker-compose down
-
-# コンテナ内に ssh する
-$ docker exec -it {コンテナ名またはコンテナID} bash
-
-# コンテナに向けて Rails コマンドを実行する
-$ docker-compose run web rails XXXXX
-
-# Gemfile を編集したあとに bundle install
-$ docker-compose run web bundle install
-```
-
 ## 開発手順
 1. issue を登録する
 2. 開発する
@@ -85,3 +41,25 @@ PR はコードレビューや master へのマージに使用する。
 
 コードの確認が済んだら、マージを行う。  
 マージ担当が複数人いた場合でも、誰か1人が確認すればマージしても良いことにする。  
+
+## その他
+
+### コンフリクトの解消法
+以下のコマンドで解消します。
+```
+# ローカルの master を最新にする
+$ git pull origin master
+
+# 対象ブランチにチェックアウトし master にリベースする
+$ git checkout feature/own_branch
+$ git rebase master
+
+# コンフリクトが起きた場合ファイルを確認しながら編集
+$ git status
+... コンフリクトしているファイルが表示される ...
+$ vim conflict.txt
+
+# コンフリクトを解消して add しリベースを完了させる
+$ git add conflict.txt
+$ git rebase --continue
+```
